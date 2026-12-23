@@ -375,31 +375,43 @@ a { color: inherit; }
   .msg p { font-size: 18px; }
 }
 
-/* ---------- Tara cut-out slots ---------- */
-.tara-slot { position: relative; margin: 0; }
-.tara-slot::before { /* soft purple glow behind the figure */
-  content: ""; position: absolute; inset: 12% 0 0; z-index: -1;
-  background: radial-gradient(closest-side, rgba(157, 104, 221, .45), transparent);
+/* ---------- Tara, cut out ---------- */
+/* A photo without background, the brand's line around it at an offset, and a soft glow behind.
+   The bottom of the photo is always cut by something solid (a section edge or the text sheet). */
+.tara-cut { position: relative; margin: 0; clip-path: inset(-80px -60vw 0 -80px); }
+.tara-cut::before {
+  content: ""; position: absolute; inset: 0 -6% -10%; z-index: -1;
+  background: radial-gradient(closest-side, rgba(157, 104, 221, .4), transparent);
 }
-.tara-slot { --fig-dark: var(--dinna-dark); --fig-skin: var(--dinna-line); --fig-line: var(--dinna-gray-text); }
-.on-dark .tara-slot { --fig-dark: var(--dinna-gray-text); --fig-skin: var(--dinna-bg); --fig-line: var(--dinna-dark); }
-.tara-slot svg { width: 100%; height: auto; }
-.tara-slot .slot-tag { position: absolute; left: 50%; bottom: 12%; transform: translateX(-50%); }
+.tara-cut__in { position: relative; }
+.tara-cut img { position: relative; display: block; width: 100%; height: auto; }
+.tara-cut__ring { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; }
+.tara-cut__ring path { fill: none; stroke: var(--dinna-purple); stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; }
+.on-purple .tara-cut__ring path { stroke: var(--dinna-light); }
 
 /* ---------- 3. Tara ---------- */
 .tara { isolation: isolate; }
 .tara__grid { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "figure" "text"; }
 .tara__title { grid-area: title; position: relative; z-index: 1; }
-.tara-slot--intro { grid-area: figure; justify-self: end; width: 66%; max-width: 300px; margin: -64px -6px 0 0; }
+/* phone: her name sits in the empty corner beside her face; she fills the width up to the right edge
+   of the screen, and the text is a light sheet that covers the bottom of the photo */
+.tara { padding-bottom: 0; }
+.tara .h2__big { --poster-room: .5; }
+.tara-cut--sedi { grid-area: figure; justify-self: end; width: 100vw; max-width: 480px; margin: -118px calc(-1 * var(--gutter)) 0 0; }
 /* Tara's hello reads like her own Instagram post: short paragraphs, each one thought */
-.tara__text { grid-area: text; margin-top: 28px; display: grid; gap: 14px; justify-items: start; max-width: 34rem; }
+.tara__text {
+  grid-area: text; position: relative; z-index: 1; display: grid; gap: 14px; justify-items: start;
+  margin: -34px calc(-1 * var(--gutter)) 0; padding: 28px var(--gutter) 52px;
+  border-radius: 28px 28px 0 0; background: var(--dinna-light);
+}
 .tara__text p { text-wrap: pretty; }
 .tara__close { margin-top: 4px; font: 700 clamp(17px, 5vw, 20px)/1.35 var(--font-pill); } /* leads straight into "Naš pravi cilj je zajednica." */
 @media (min-width: 768px) {
-  .tara__grid { grid-template-columns: 5fr 7fr; grid-template-areas: "figure title" "figure text"; column-gap: 64px; align-items: start; }
-  .tara__title { align-self: end; }
-  .tara-slot--intro { margin: 0; max-width: 420px; }
-  .tara__text { margin-top: 32px; align-self: start; }
+  /* computer: she sits on the edge of the next section, facing the text */
+  .tara__grid { grid-template-columns: 6fr 6fr; grid-template-areas: "title figure" "text figure"; grid-template-rows: auto 1fr; column-gap: 48px; }
+  .tara .h2__big { --poster-room: .94; }
+  .tara-cut--sedi { align-self: end; justify-self: start; width: 112%; max-width: 660px; margin: 0; }
+  .tara__text { margin: 32px 0 0; padding: 0 0 96px; border-radius: 0; background: none; align-content: start; max-width: 34rem; }
   .tara__close { font-size: 24px; }
 }
 
@@ -428,12 +440,20 @@ a { color: inherit; }
 .chore__who > :last-child { opacity: 0; } /* "ti" sits under the knob */
 .lift__relief { margin-top: 40px; max-width: 24ch; font: 700 24px/1.35 var(--font-pill); }
 .lift__relief strong { display: block; margin-top: 4px; color: var(--dinna-dark); }
+/* the payoff: the chores are ours now, and here she is with them. The sentence sits in the empty
+   corner above her laptop, and she stands on the edge of the next section. */
+.lift { --floor: -80px; isolation: isolate; } /* --floor: the section's bottom padding, which she stands through */
+.lift__relief { position: relative; z-index: 1; }
+.tara-cut--stoji { width: 76vw; max-width: 380px; aspect-ratio: 1030 / 1010; margin: calc(-1 * min(30vw, 122px)) calc(-1 * var(--gutter) - 16px) var(--floor) auto; }
+.tara-cut--stoji::before { background: radial-gradient(closest-side, rgba(252, 252, 252, .28), transparent); }
 @media (min-width: 960px) {
-  .lift__grid { display: grid; grid-template-columns: 5fr 6fr; grid-template-areas: "title chores" "relief chores"; column-gap: 88px; align-items: start; }
+  .lift { --floor: -128px; }
+  .lift__grid { display: grid; grid-template-columns: minmax(0, 4.2fr) minmax(0, 4.8fr) minmax(0, 3.4fr); grid-template-areas: "title chores figure" "relief chores figure"; grid-template-rows: auto 1fr; column-gap: clamp(28px, 4vw, 56px); align-items: start; }
+  .tara-cut--stoji { grid-area: figure; align-self: end; justify-self: start; width: 118%; max-width: none; aspect-ratio: 1030 / 1400; margin: 0 0 var(--floor); }
   .lift__title { grid-area: title; }
   .chores { grid-area: chores; margin-top: 8px; }
   .chore { padding: 18px 0; }
-  .chore__name { font-size: 22px; }
+  .chore__name { font-size: clamp(18px, 1.5vw, 22px); }
   .lift__relief { grid-area: relief; margin-top: 36px; font-size: 28px; }
 }
 
@@ -640,7 +660,6 @@ a { color: inherit; }
 .contact__open { margin-top: 24px; display: flex; gap: 14px; align-items: flex-start; max-width: 36ch; color: var(--dinna-line); }
 .contact__open .knot { width: 44px; height: 44px; }
 .contact__open strong { display: block; color: var(--dinna-light); }
-.tara-slot--contact { display: none; }
 
 .form-card {
   grid-area: form; position: relative; margin-top: 40px; padding: 0 18px 24px; border-radius: 32px; overflow: hidden;
@@ -757,9 +776,7 @@ a { color: inherit; }
   .form-card__submit { width: auto; padding-inline: 40px; font-size: 20px; }
 }
 @media (min-width: 960px) {
-  .contact__grid { grid-template-columns: 5fr 7fr; grid-template-areas: "head form" "figure form" "foot foot"; column-gap: 64px; }
-  .tara-slot--contact { display: block; grid-area: figure; justify-self: start; align-self: end; width: 78%; max-width: 340px; margin: 40px 0 0; }
-  .tara-slot--contact .slot-tag { bottom: 30%; }
+  .contact__grid { grid-template-columns: 5fr 7fr; grid-template-areas: "head form" "foot foot"; column-gap: 64px; }
   .form-card { margin-top: 0; align-self: start; }
 }
 
@@ -767,6 +784,8 @@ a { color: inherit; }
    section edge 60 · heading to its line 14 · line to the content 28 · block to block 32 · cards 26 round */
 @media (max-width: 559px) {
   .section { padding: 60px 0; }
+  .tara { padding-bottom: 0; }
+  .lift { --floor: -60px; }
   .contact { padding: 60px 0 32px; }
   .site-footer { margin-top: 40px; }
 
@@ -777,12 +796,11 @@ a { color: inherit; }
 
   .thread, .chores, .steps, .faq__list { margin-top: 28px; }
   .works__row { margin-top: 24px; grid-auto-columns: 58%; gap: 12px; }
-  .tara__text { margin-top: 20px; }
   .together__text { margin-top: 20px; gap: 18px; }
   .together__pills { gap: 8px 6px; }
   .together__pills .pill { padding: 9px 15px; font-size: clamp(14px, 3.9vw, 16px); }
   .road { margin-top: 36px; gap: 26px; }
-  .lift__relief { margin-top: 32px; font-size: 22px; }
+  .lift__relief { margin-top: 32px; max-width: 52vw; font-size: clamp(18px, 5.2vw, 21px); }
   .offer-card { border-radius: 28px; }
   .works__row > li { border-radius: 24px; }
 
@@ -883,9 +901,23 @@ a { color: inherit; }
 .hero__seal { transition-delay: .55s; }
 .together__seal { transition-delay: .35s; }
 /* Tara's welcome frame arrives under the headline */
-/* Tara steps into her section from below */
-.motion .tara-slot--intro[data-reveal] svg { clip-path: inset(100% -20% 0 -20%); translate: 0 40px; transition: clip-path 1s var(--ease-out), translate 1s var(--ease-out); }
-.motion .tara-slot--intro.is-in svg { clip-path: inset(-20% -20% 0 -20%); translate: none; }
+/* Tara comes in from the side of the screen: sitting, she rolls in on her chair and settles;
+   standing, she walks in with a few steps. Once she is there, the line draws itself around her. */
+.motion .tara-cut:not(.is-in) .tara-cut__in { visibility: hidden; }
+.motion .tara-cut::before { opacity: 0; transition: opacity .9s ease-out .7s; }
+.motion .tara-cut.is-in::before { opacity: 1; }
+.motion .tara-cut--sedi.is-in .tara-cut__in { animation: tara-roll 1.35s both; }
+.motion .tara-cut--stoji.is-in .tara-cut__in { animation: tara-walk 1.5s cubic-bezier(.25, .7, .35, 1) both, tara-steps .375s ease-in-out 4; }
+.motion .tara-cut__ring path { stroke-dasharray: 1 1.1; stroke-dashoffset: 1.05; }
+.motion .tara-cut.is-in .tara-cut__ring path { animation: tara-ring 1.1s cubic-bezier(.5, 0, .2, 1) 1.15s forwards; }
+@keyframes tara-roll {
+  from { translate: 112% 0; animation-timing-function: cubic-bezier(.16, .8, .3, 1); }
+  72% { translate: -3.5% 0; animation-timing-function: ease-in-out; }
+  to { translate: 0 0; }
+}
+@keyframes tara-walk { from { translate: 118% 0; } to { translate: 0 0; } }
+@keyframes tara-steps { 50% { transform: translateY(-9px) rotate(-.7deg); } }
+@keyframes tara-ring { to { stroke-dashoffset: 0; } }
 /* pills are put down one by one */
 .motion [data-reveal] > li > .pill { opacity: 0; scale: 1.3; translate: 0 -12px; }
 .motion .is-in > li > .pill {

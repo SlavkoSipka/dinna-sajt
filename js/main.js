@@ -205,6 +205,23 @@
     }, { rootMargin: '0px 0px -12% 0px', threshold: 0 });
     document.querySelectorAll('[data-reveal], [data-seal]').forEach((el) => reveal.observe(el));
 
+    // Tara walks in from the side once a good part of her spot is on screen, and never before her
+    // photo is ready. Off to the side a lazy photo would load too late, so it is fetched after the page.
+    const taras = [...document.querySelectorAll('[data-enter]')];
+    const fetchTaras = () => taras.forEach((el) => { el.querySelector('img').loading = 'eager'; });
+    if (document.readyState === 'complete') fetchTaras();
+    else window.addEventListener('load', fetchTaras);
+    const enter = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        enter.unobserve(e.target);
+        const img = e.target.querySelector('img');
+        img.loading = 'eager';
+        img.decode().catch(() => {}).then(() => e.target.classList.add('is-in'));
+      });
+    }, { threshold: 0.4 });
+    taras.forEach((el) => enter.observe(el));
+
     // Runs fn once now, then once a frame while she scrolls with el near the screen.
     const whileNear = (el, fn) => {
       let queued = false;
