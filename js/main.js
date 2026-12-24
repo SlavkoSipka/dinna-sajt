@@ -80,6 +80,46 @@
     });
   }
 
+  // Testimonials: the video is fetched only when she presses play. Only one speaks at a time, and when
+  // one ends its cover comes back. Without this file the browser's own controls are there instead.
+  const voices = [...document.querySelectorAll('[data-voice]')].map((el) => ({
+    el, video: el.querySelector('video'), play: el.querySelector('[data-voice-play]'), note: el.querySelector('[data-voice-note]'),
+  }));
+  voices.forEach(({ el, video, play, note }) => {
+    const rest = () => {
+      const hadFocus = document.activeElement === video;
+      el.classList.remove('is-loading', 'is-playing', 'is-speaking');
+      video.controls = false;
+      if (hadFocus) play.focus({ preventScroll: true });
+    };
+    video.controls = false;
+    play.addEventListener('click', () => {
+      note.textContent = '';
+      el.classList.add('is-loading');
+      if (video.error) video.load();
+      video.play().catch((err) => {
+        if (err.name === 'AbortError') return; // the other one was started meanwhile
+        rest();
+        note.textContent = 'Video se nije učitao. Proveri internet i pritisni ponovo.';
+      });
+    });
+    video.addEventListener('play', () => voices.forEach((v) => { if (v.video !== video) { v.video.pause(); v.el.classList.remove('is-loading'); } }));
+    video.addEventListener('playing', () => {
+      const first = !el.classList.contains('is-playing');
+      el.classList.remove('is-loading');
+      el.classList.add('is-playing', 'is-speaking');
+      video.controls = true;
+      if (first && document.activeElement === play) video.focus({ preventScroll: true });
+    });
+    video.addEventListener('pause', () => el.classList.remove('is-speaking'));
+    video.addEventListener('ended', () => {
+      if (document.fullscreenElement === video) document.exitFullscreen();
+      if (video.webkitDisplayingFullscreen) video.webkitExitFullscreen();
+      rest();
+      video.currentTime = 0;
+    });
+  });
+
   // Section headings: the bold word is set like a poster. Each word gets its own line, sized to
   // fill the column (never smaller than its CSS size, never above --poster-max), and is split into
   // letters for its section's entrance. The heading keeps its full text for screen readers.
