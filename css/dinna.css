@@ -117,6 +117,7 @@ a { color: inherit; }
 @keyframes seal-spin { to { transform: rotate(360deg); } }
 
 /* ---------- Header ---------- */
+/* Owner's call: only the header is grey (--dinna-bg); every light section is the same white (--dinna-light). */
 .site-header {
   position: sticky; top: 0; z-index: 50; height: var(--header-h);
   background: var(--dinna-bg);
@@ -155,7 +156,7 @@ a { color: inherit; }
   background:
     radial-gradient(55% 45% at 92% 38%, rgba(157, 104, 221, .22), transparent 70%),
     radial-gradient(45% 40% at 0% 100%, rgba(157, 104, 221, .16), transparent 70%),
-    var(--dinna-bg);
+    var(--dinna-light);
 }
 .hero__grid {
   display: grid; grid-template-columns: minmax(0, 1fr);
@@ -228,7 +229,7 @@ a { color: inherit; }
 .hero__slogan { grid-area: slogan; margin-top: 22px; font: 700 22px/1.3 var(--font-accent); }
 /* Phone: everything from the headline to the WhatsApp link fits the first screen she sees from the ad. */
 @media (max-width: 559px) {
-  .hero { padding-top: 4px; }
+  .hero { padding: 14px 0 62px; } /* air under the grey header, taken from the bottom */
   .hero__slogan { margin-top: 18px; }
   .video-frame__mark { display: none; }
   .hero__video { margin-top: 28px; }
@@ -238,10 +239,11 @@ a { color: inherit; }
 /* short screens (in-app browsers of Instagram and Facebook): a slightly smaller headline and tighter gaps */
 @media (max-width: 559px) and (max-height: 740px) {
   .hero__title { --t: clamp(84px, 27vw, 110px); }
-  .hero__slogan { margin-top: 14px; }
-  .hero__video { margin-top: 22px; }
-  .hero__sub { margin-top: 30px; }
-  .hero__actions { margin-top: 12px; gap: 8px; }
+  .hero { padding-top: 10px; }
+  .hero__slogan { margin-top: 12px; }
+  .hero__video { margin-top: 19px; }
+  .hero__sub { margin-top: 27px; }
+  .hero__actions { margin-top: 10px; gap: 8px; }
   .hero__actions .btn--primary { min-height: 52px; padding-block: 14px; }
 }
 
@@ -525,7 +527,7 @@ a { color: inherit; }
 /* Two video messages. Both frames have the shape of the site's chat bubbles: round, with one sharp
    corner, and whoever is speaking sits at that corner. The covers are the ones from the edit: the
    picture each video opens with, taken from the same moment later in the video, where it is sharper. */
-.voices { isolation: isolate; }
+.voices { isolation: isolate; background: var(--dinna-light); }
 .voices__grid { display: grid; grid-template-columns: minmax(0, 1fr); }
 .voices__intro { margin-top: 20px; max-width: 34ch; }
 .voices__intro strong { display: block; } /* the proof gets its own line */
