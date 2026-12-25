@@ -1,13 +1,25 @@
 /* DINNA landing page. Brand rules: brand/dinna-brand/DINNA_BRAND.md + .claude/skills/dinna-brand */
 
 /* ---------- Fonts ---------- */
-/* Three fonts, one job each (owner's call, 25 Dec 2026): Anton for headings, Righteous for short lines, Nunito for longer text.
-   All three are free (SIL Open Font License). Righteous has one weight; the 300-700 range stops browsers from faking a bold. */
-@font-face { font-family: "Righteous"; font-weight: 300 700; font-display: swap;
-  src: url("../fonts/righteous-latin-ext.woff2") format("woff2");
+/* One job each (owner's call, 25 Dec 2026): Anton for headings, with Antonio, its lighter cut, for the small line above them;
+   MuseoModerno for descriptions (400), labels and buttons (600); Nunito for longer text: answers, chat messages, cards, small print.
+   All are free (SIL Open Font License).
+   MuseoModerno's capital G, J and T are hard to read ("Gradimo", "Javi", "Tari"), so its unicode-range skips them.
+   They come from "Nunito GJT": Nunito's own G, J and T, cut at the weight that matches MuseoModerno's strokes (533, 671, 755). */
+@font-face { font-family: "MuseoModerno"; font-weight: 100 900; font-display: swap;
+  src: url("../fonts/museomoderno-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: "Righteous"; font-weight: 300 700; font-display: swap;
-  src: url("../fonts/righteous-latin.woff2") format("woff2");
+@font-face { font-family: "MuseoModerno"; font-weight: 100 900; font-display: swap;
+  src: url("../fonts/museomoderno-latin.woff2") format("woff2");
+  unicode-range: U+0000-0046, U+0048-0049, U+004B-0053, U+0055-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Nunito GJT"; font-weight: 400; font-display: swap; src: url("../fonts/nunito-gjt-400.woff") format("woff"); unicode-range: U+0047, U+004A, U+0054; }
+@font-face { font-family: "Nunito GJT"; font-weight: 500; font-display: swap; src: url("../fonts/nunito-gjt-500.woff") format("woff"); unicode-range: U+0047, U+004A, U+0054; }
+@font-face { font-family: "Nunito GJT"; font-weight: 600; font-display: swap; src: url("../fonts/nunito-gjt-600.woff") format("woff"); unicode-range: U+0047, U+004A, U+0054; }
+@font-face { font-family: "Antonio"; font-weight: 100 700; font-display: swap;
+  src: url("../fonts/antonio-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Antonio"; font-weight: 100 700; font-display: swap;
+  src: url("../fonts/antonio-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Nunito"; font-weight: 300 900; font-display: swap;
   src: url("../fonts/nunito-latin-ext.woff2") format("woff2");
@@ -35,7 +47,8 @@
   --dinna-purple-light: #b287e8;
 
   --font-display: "Anton", Impact, sans-serif;
-  --font-soft: "Righteous", "Nunito", sans-serif;
+  --font-lead: "Antonio", "Anton", Impact, sans-serif;
+  --font-soft: "MuseoModerno", "Nunito GJT", "Nunito", sans-serif;
   --font-body: "Nunito", system-ui, sans-serif;
 
   --shadow-purple: 0 12px 28px rgba(70, 30, 120, .18);
@@ -70,7 +83,7 @@ a { color: inherit; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .5em;
   min-height: 56px; padding: 16px 32px; border-radius: 999px; border: 0;
-  font: 700 18px/1.2 var(--font-soft); text-align: center; text-decoration: none; cursor: pointer;
+  font: 600 18px/1.2 var(--font-soft); text-align: center; text-decoration: none; cursor: pointer;
   transition: transform .2s ease, box-shadow .2s ease;
 }
 .btn--primary { background: var(--dinna-lime); color: var(--dinna-dark); box-shadow: var(--shadow-lime); }
@@ -83,7 +96,7 @@ a { color: inherit; }
 .pill {
   display: inline-flex; align-items: center; gap: 12px; max-width: 100%;
   padding: 12px 24px; border-radius: 999px;
-  font: 700 19px/1.25 var(--font-soft); white-space: nowrap;
+  font: 600 19px/1.25 var(--font-soft); white-space: nowrap;
   transform: rotate(var(--tilt, -3deg)); box-shadow: var(--shadow-purple);
   transition: transform .2s ease;
 }
@@ -104,7 +117,7 @@ a { color: inherit; }
 /* The community emblem: the DINNA mark (logo/dinna-znak) in purple on a lime circle. Marks every mention of the community. */
 .knot { flex: none; display: inline-block; width: 1.3em; height: 1.3em; vertical-align: -.3em; }
 .seal { display: block; height: auto; overflow: visible; filter: drop-shadow(0 10px 18px rgba(90, 100, 40, .28)); }
-.seal__text { font: 700 13px var(--font-soft); letter-spacing: .02em; fill: var(--dinna-purple); transform-box: view-box; transform-origin: 50% 50%; }
+.seal__text { font: 600 13px var(--font-soft); letter-spacing: .02em; fill: var(--dinna-purple); transform-box: view-box; transform-origin: 50% 50%; }
 .seal.is-spinning .seal__text { animation: seal-spin 40s linear infinite; }
 @keyframes seal-spin { to { transform: rotate(360deg); } }
 
@@ -128,7 +141,7 @@ a { color: inherit; }
   .site-nav { display: flex; align-items: center; gap: 2px; }
   .site-nav a {
     display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 14px; border-radius: 999px;
-    font: 700 16px/1 var(--font-soft); color: var(--dinna-dark); text-decoration: none; transition: background-color .2s ease;
+    font: 600 16px/1 var(--font-soft); color: var(--dinna-dark); text-decoration: none; transition: background-color .2s ease;
   }
   .site-nav a:hover { background: var(--dinna-bg); }
   .site-nav .knot { width: 26px; height: 26px; margin-left: -6px; }
@@ -195,7 +208,7 @@ a { color: inherit; }
   position: absolute; left: 18px; bottom: 30px;
   width: max-content; max-width: calc(100% - 40px);
   padding: 8px 16px; border-radius: 999px; background: var(--dinna-light); color: var(--dinna-dark);
-  font: 700 15px/1.3 var(--font-soft); text-align: center;
+  font: 600 15px/1.3 var(--font-soft); text-align: center;
   opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s linear .2s;
 }
 .video-frame.is-pending .video-frame__note { opacity: 1; visibility: visible; transition: opacity .2s ease; }
@@ -209,7 +222,7 @@ a { color: inherit; }
 
 .hero__sub {
   grid-area: sub; margin-top: 52px; max-width: 34ch;
-  font: 600 18px/1.5 var(--font-soft); text-wrap: pretty;
+  font: 500 18px/1.5 var(--font-soft); text-wrap: pretty;
 }
 .hero__actions { grid-area: actions; margin-top: 24px; display: grid; gap: 16px; justify-items: start; }
 .hero__actions .btn--primary { width: 100%; padding-inline: 18px; font-size: 17px; text-wrap: balance; }
@@ -218,7 +231,7 @@ a { color: inherit; }
   text-decoration-thickness: 1.5px; text-underline-offset: 5px; border-radius: 4px; padding: 4px 0;
 }
 .link-wa:hover { text-decoration-thickness: 2.5px; }
-.hero__slogan { grid-area: slogan; margin-top: 22px; font: 700 22px/1.3 var(--font-soft); }
+.hero__slogan { grid-area: slogan; margin-top: 22px; font: 600 22px/1.3 var(--font-soft); }
 /* Phone: everything from the headline to the WhatsApp link fits the first screen she sees from the ad. */
 @media (max-width: 559px) {
   .hero { padding-top: 4px; }
@@ -284,8 +297,8 @@ a { color: inherit; }
   color: var(--dinna-light);
 }
 .on-purple { background: var(--dinna-purple); color: var(--dinna-white); }
-.h2__lead { display: block; font: 400 clamp(29px, 9vw, 38px)/1.2 var(--font-display); letter-spacing: .01em; }
-.h2__big { /* same font as the line above it, about twice the size on phones */
+.h2__lead { display: block; font: 500 clamp(29px, 9vw, 38px)/1.2 var(--font-lead); letter-spacing: .01em; }
+.h2__big { /* about twice the size of the lighter line above it on phones */
   display: block; margin-top: 2px; color: var(--dinna-purple);
   font: 400 clamp(36px, 11vw, 46px)/1.14 var(--font-display); letter-spacing: .01em;
 }
@@ -302,12 +315,13 @@ a { color: inherit; }
   .together .h2__big { --poster-room: .64; }
 }
 .mark--lime { --mark-color: var(--dinna-lime); }
-/* The short text under a heading or a step speaks in the slogan's font; answers, messages, cards and the form stay in Nunito. */
-.together__text, .voices__intro, .road__step p, .step__text, .contact__text { font-family: var(--font-soft); }
+/* The short text under a heading or a step speaks in the slogan's font, only lighter; answers, chat messages, texts in cards and the form's small print stay in Nunito. */
+.together__text, .voices__intro, .road__step p, .step__text, .contact__text { font-family: var(--font-soft); font-weight: 400; }
+:is(.together__text, .voices__intro, .contact__text) strong { font-weight: 600; }
 
 /* ---------- 2. Her midnight messages ---------- */
 /* purple, so it never merges with the dark community section below; Tara answers in dark, which leads into it */
-.mirror__sub { margin-top: 16px; max-width: 26ch; font: 700 19px/1.45 var(--font-soft); color: var(--dinna-white); }
+.mirror__sub { margin-top: 16px; max-width: 26ch; font: 600 19px/1.45 var(--font-soft); color: var(--dinna-white); }
 .thread { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 10px; }
 .msg {
   justify-self: end; max-width: 88%; padding: 12px 16px 8px;
@@ -343,11 +357,11 @@ a { color: inherit; }
 .js .thread.is-armed .msg:not(.msg--tara).is-in {
   transition: opacity .28s cubic-bezier(.16, 1, .3, 1), transform .36s cubic-bezier(.16, 1, .3, 1), filter .28s cubic-bezier(.16, 1, .3, 1);
 }
-.msg__who { display: flex; align-items: center; gap: 10px; font: 700 19px/1 var(--font-soft); }
+.msg__who { display: flex; align-items: center; gap: 10px; font: 600 19px/1 var(--font-soft); }
 .msg--tara time { color: var(--dinna-line); }
 .msg__avatar {
   display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
-  background: var(--dinna-dark); color: var(--dinna-white); font: 700 20px/1 var(--font-soft);
+  background: var(--dinna-dark); color: var(--dinna-white); font: 600 20px/1 var(--font-soft);
 }
 .msg--tara p {
   margin-top: 10px; padding: 12px 16px; border-radius: 8px 24px 24px 24px;
@@ -386,11 +400,11 @@ a { color: inherit; }
   padding: 14px 0; border-top: 1px solid rgba(252, 252, 252, .3);
 }
 .chore:last-child { border-bottom: 1px solid rgba(252, 252, 252, .3); }
-.chore__name { font: 700 clamp(16px, 4.7vw, 19px)/1.3 var(--font-soft); text-wrap: balance; }
+.chore__name { font: 600 clamp(16px, 4.7vw, 19px)/1.3 var(--font-soft); text-wrap: balance; }
 .chore__who {
   position: relative; flex: none; display: grid; grid-template-columns: 1fr 1fr; align-items: center;
   width: 80px; height: 40px; padding: 0 6px; border-radius: 999px;
-  font: 700 15px/1 var(--font-soft); text-align: center;
+  font: 600 15px/1 var(--font-soft); text-align: center;
   background: var(--dinna-white); color: var(--dinna-purple); box-shadow: var(--shadow-purple);
 }
 .chore__who::before {
@@ -400,8 +414,8 @@ a { color: inherit; }
   translate: 40px 0;
 }
 .chore__who > :last-child { opacity: 0; } /* "ti" sits under the knob */
-.lift__relief { margin-top: 40px; max-width: 24ch; font: 700 24px/1.35 var(--font-soft); }
-.lift__relief strong { display: block; margin-top: 4px; color: var(--dinna-dark); }
+.lift__relief { margin-top: 40px; max-width: 24ch; font: 600 24px/1.35 var(--font-soft); }
+.lift__relief strong { display: block; margin-top: 4px; font-weight: 600; color: var(--dinna-dark); }
 /* the payoff: the chores are ours now, and here she is with them. The sentence sits in the empty
    corner above her laptop, and she stands on the edge of the next section. */
 .lift { --floor: -80px; isolation: isolate; } /* --floor: the section's bottom padding, which she stands through */
@@ -451,7 +465,7 @@ a { color: inherit; }
 /* ---------- 4. Community (the reason DINNA exists) ---------- */
 .together__head { position: relative; }
 .together__seal { position: absolute; width: clamp(72px, 22vw, 88px); top: 22px; right: -4px; rotate: 10deg; } /* beside "zajednica.", clear of the line above */
-.together__line { margin-top: 32px; font: 700 clamp(20px, 6.2vw, 26px)/1.35 var(--font-soft); color: var(--dinna-light); } /* a pause between the pills and the road */
+.together__line { margin-top: 32px; font: 600 clamp(20px, 6.2vw, 26px)/1.35 var(--font-soft); color: var(--dinna-light); } /* a pause between the pills and the road */
 .together__text { margin-top: 28px; display: grid; gap: 22px; max-width: 36rem; }
 .together__text > p { color: var(--dinna-line); }
 .together__text strong { color: var(--dinna-light); }
@@ -481,19 +495,19 @@ a { color: inherit; }
 .road__dot .knot { position: absolute; left: -8px; top: -8px; width: 31px; max-width: none; height: 31px; filter: drop-shadow(0 0 12px rgba(207, 255, 4, .75)); }
 .road__when {
   display: inline-block; padding: 6px 16px; border-radius: 999px; border: 2px solid rgba(252, 252, 252, .2);
-  font: 700 19px/1.2 var(--font-soft); color: var(--dinna-light);
+  font: 600 19px/1.2 var(--font-soft); color: var(--dinna-light);
 }
 .road__step--now .road__when { border-color: var(--dinna-purple); background: var(--dinna-purple); color: var(--dinna-white); }
 .road__step--club .road__when { border-color: var(--dinna-light); background: var(--dinna-light); color: var(--dinna-dark); }
 .road__step p { margin-top: 10px; max-width: 32ch; color: var(--dinna-line); }
-.road__step--now p { color: var(--dinna-light); font-weight: 700; }
+.road__step--now p { color: var(--dinna-light); font-weight: 600; }
 
 /* the open door for women without a marketing budget */
 .invite {
   margin-top: 56px; padding: 26px 22px 24px; border-radius: 32px; display: grid; gap: 12px; justify-items: start;
   background: var(--dinna-light); color: var(--dinna-dark);
 }
-.invite__title { display: flex; gap: 12px; align-items: center; font: 700 22px/1.3 var(--font-soft); }
+.invite__title { display: flex; gap: 12px; align-items: center; font: 600 22px/1.3 var(--font-soft); }
 .invite__title .knot { width: 40px; height: 40px; }
 .invite .btn { width: 100%; margin-top: 8px; }
 @media (min-width: 960px) {
@@ -575,7 +589,7 @@ html:not(.js) .voice__cover, html:not(.js) .voice__play, html:not(.js) .voice__t
 .voice__note:empty { display: none; }
 .voice__who { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-size: 16px; line-height: 1.35; }
 .voice__who img { flex: none; width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--dinna-light); box-shadow: 0 0 0 2px var(--dinna-purple); }
-.voice__who strong { display: block; font: 700 20px/1.25 var(--font-soft); }
+.voice__who strong { display: block; font: 600 20px/1.25 var(--font-soft); }
 @media (max-width: 767px) { .voice { max-width: 480px; } }
 @media (min-width: 768px) {
   /* computer: Iva takes the whole left side, the heading and the second message stand beside her */
@@ -603,20 +617,20 @@ html:not(.js) .voice__cover, html:not(.js) .voice__play, html:not(.js) .voice__t
   font: 400 40px/1 var(--font-display); letter-spacing: .01em; color: var(--dinna-white);
 }
 .offer-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-.offer-list li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; font: 600 17px/1.45 var(--font-body); }
+.offer-list li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; font: 400 17px/1.45 var(--font-soft); }
 .offer-list svg { width: 24px; height: 24px; color: var(--dinna-purple-light); }
-.offer-list__lead { color: var(--dinna-white); font-weight: 800; }
+.offer-list__lead { color: var(--dinna-white); }
 .offer-list__soft { display: block; font-weight: 400; color: var(--dinna-line); }
 .offer-card__foot { margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(252, 252, 252, .14); display: grid; gap: 22px; }
 .price__num { font: 400 72px/1 var(--font-display); color: var(--dinna-white); letter-spacing: .01em; }
-.price__per { margin-top: 6px; font: 700 18px/1.3 var(--font-soft); }
+.price__per { margin-top: 6px; font: 600 18px/1.3 var(--font-soft); }
 .price__note { margin-top: 4px; font-size: 15px; color: var(--dinna-line); }
-.price--off p { font: 700 20px/1.4 var(--font-soft); }
+.price--off p { font: 600 20px/1.4 var(--font-soft); }
 /* the open door under the offer: a quiet outlined card, the question bold and the answer as the link */
 .offer__budget {
   display: flex; align-items: center; gap: 14px; margin-top: 24px; padding: 14px 18px 14px 14px;
   border: 2px solid rgba(252, 252, 252, .45); border-radius: 24px;
-  font: 700 17px/1.3 var(--font-soft); color: var(--dinna-white); text-decoration: none;
+  font: 600 17px/1.3 var(--font-soft); color: var(--dinna-white); text-decoration: none;
   transition: background-color .2s ease, border-color .2s ease;
 }
 .offer__budget strong { display: block; font-weight: 700; }
@@ -652,7 +666,7 @@ html:not(.js) .voice__cover, html:not(.js) .voice__play, html:not(.js) .voice__t
 .faq summary {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   min-height: 64px; padding: 16px 18px 16px 22px; border-radius: 28px; cursor: pointer; list-style: none;
-  font: 700 18px/1.35 var(--font-soft);
+  font: 600 18px/1.35 var(--font-soft);
 }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary > span { flex: 1; }
@@ -672,10 +686,10 @@ html:not(.js) .voice__cover, html:not(.js) .voice__play, html:not(.js) .voice__t
 
 /* ---------- 10. Contact: a message to Tara ---------- */
 .contact { padding-bottom: 40px; }
-.contact__grid { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "form" "foot"; }
+.contact__grid { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "form" "open" "foot"; }
 .contact__head { grid-area: head; }
 .contact__text { margin-top: 20px; max-width: 34ch; color: var(--dinna-line); }
-.contact__open { margin-top: 24px; display: flex; gap: 14px; align-items: flex-start; max-width: 36ch; color: var(--dinna-line); }
+.contact__open { grid-area: open; margin-top: 32px; display: flex; gap: 14px; align-items: flex-start; max-width: 46ch; color: var(--dinna-line); }
 .contact__open .knot { width: 44px; height: 44px; }
 .contact__open strong { display: block; color: var(--dinna-light); }
 
@@ -686,14 +700,14 @@ html:not(.js) .voice__cover, html:not(.js) .voice__play, html:not(.js) .voice__t
 .form-card__top { display: flex; align-items: center; gap: 12px; margin: 0 -18px; padding: 14px 18px; background: var(--dinna-bg); }
 .form-card__avatar {
   flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
-  background: var(--dinna-purple); color: var(--dinna-white); font: 700 21px/1 var(--font-soft);
+  background: var(--dinna-purple); color: var(--dinna-white); font: 600 21px/1 var(--font-soft);
 }
-.form-card__who strong { display: block; font: 700 18px/1.2 var(--font-soft); }
+.form-card__who strong { display: block; font: 600 18px/1.2 var(--font-soft); }
 .form-card__who span { display: block; margin-top: 3px; font-size: 14px; line-height: 1.3; color: var(--dinna-gray-text); }
 .form-card__bubble {
   width: fit-content; max-width: 92%; margin: 20px 0 26px; padding: 14px 18px;
   border-radius: 8px 26px 26px 26px; background: var(--dinna-purple); color: var(--dinna-white);
-  font: 700 19px/1.4 var(--font-soft);
+  font: 600 19px/1.4 var(--font-soft);
 }
 .form-card__bubble .typing { display: none; }
 .form-card__bubble.is-typing .typing { display: inline-flex; gap: 6px; padding: 7px 2px; }
@@ -702,7 +716,7 @@ html:not(.js) .voice__cover, html:not(.js) .voice__play, html:not(.js) .voice__t
 .motion .form-card__said { animation: said-in .4s var(--ease-out); }
 
 .field { display: grid; gap: 6px; margin-bottom: 20px; }
-.field label { font: 700 17px/1.3 var(--font-soft); }
+.field label { font: 600 17px/1.3 var(--font-soft); }
 .field__hint { font-size: 14px; line-height: 1.4; color: var(--dinna-gray-text); }
 .field input, .field textarea {
   width: 100%; min-height: 56px; padding: 14px 16px; border: 2px solid var(--dinna-line); border-radius: 18px;
@@ -716,14 +730,14 @@ html:not(.js) .voice__cover, html:not(.js) .voice__play, html:not(.js) .voice__t
 .field__error { display: flex; gap: 8px; align-items: start; font: 700 15px/1.4 var(--font-body); color: var(--dinna-dark); }
 .field__error::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: 6px; border-radius: 50%; background: var(--dinna-purple); }
 .choices { min-width: 0; margin: 4px 0 24px; padding: 0; border: 0; }
-.choices legend { padding: 0; margin-bottom: 10px; font: 700 17px/1.3 var(--font-soft); }
+.choices legend { padding: 0; margin-bottom: 10px; font: 600 17px/1.3 var(--font-soft); }
 .choices__row { display: flex; flex-wrap: wrap; gap: 10px; }
 .choice { position: relative; display: inline-flex; }
 .choice input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
 .choice span {
   display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 10px 16px; border-radius: 999px;
   border: 2px solid var(--dinna-line); background: var(--dinna-white); color: var(--dinna-dark);
-  font: 700 16px/1.2 var(--font-soft); transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+  font: 600 16px/1.2 var(--font-soft); transition: background-color .2s ease, border-color .2s ease, color .2s ease;
 }
 .choice .knot { width: 24px; height: 24px; margin-left: -6px; }
 .choice input:hover + span { border-color: var(--dinna-purple-light); }
@@ -733,7 +747,7 @@ html:not(.js) .voice__cover, html:not(.js) .voice__play, html:not(.js) .voice__t
 .form-card__more summary {
   display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 10px 12px 10px 16px;
   border: 2px dashed var(--dinna-line); border-radius: 18px; cursor: pointer; list-style: none;
-  font: 700 16px/1.3 var(--font-soft); transition: border-color .2s ease;
+  font: 600 16px/1.3 var(--font-soft); transition: border-color .2s ease;
 }
 .form-card__more summary::-webkit-details-marker { display: none; }
 .form-card__more summary:hover { border-color: var(--dinna-purple-light); }
@@ -749,14 +763,14 @@ html:not(.js) .voice__cover, html:not(.js) .voice__play, html:not(.js) .voice__t
 .form-card__submit { width: 100%; padding-inline: 18px; font-size: 17px; }
 .form-card__note { margin-top: 16px; font-size: 14px; line-height: 1.45; color: var(--dinna-gray-text); }
 .form-card__status:empty { display: none; }
-.form-card__status { margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: var(--dinna-bg); font: 700 16px/1.4 var(--font-soft); }
+.form-card__status { margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: var(--dinna-bg); font: 600 16px/1.4 var(--font-soft); }
 
 .site-footer { grid-area: foot; margin-top: 72px; padding-top: 24px; border-top: 1px solid rgba(252, 252, 252, .14);
   display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap;
   font-size: 13px; font-weight: 600; color: var(--dinna-line); }
 .site-footer img { width: 112px; height: auto; }
-.site-footer__slogan { font: 700 18px/1.3 var(--font-soft); color: var(--dinna-light); }
-.site-footer__club { display: inline-flex; align-items: center; gap: 10px; font: 700 15px/1.3 var(--font-soft); color: var(--dinna-light); }
+.site-footer__slogan { font: 600 18px/1.3 var(--font-soft); color: var(--dinna-light); }
+.site-footer__club { display: inline-flex; align-items: center; gap: 10px; font: 600 15px/1.3 var(--font-soft); color: var(--dinna-light); }
 .site-footer__club .knot { flex: none; width: 30px; height: 30px; }
 /* phone: the form's three choices sit in two rows */
 @media (max-width: 559px) {
@@ -767,7 +781,7 @@ html:not(.js) .voice__cover, html:not(.js) .voice__play, html:not(.js) .voice__t
   .choice .knot { width: 22px; height: 22px; margin-left: -4px; }
   .contact { padding-top: 64px; }
   .contact__text { margin-top: 14px; }
-  .contact__open { margin-top: 18px; gap: 12px; font-size: 15px; line-height: 1.45; }
+  .contact__open { margin-top: 28px; gap: 12px; font-size: 16px; line-height: 1.5; }
   .contact__open .knot { width: 34px; height: 34px; }
   .form-card { margin-top: 28px; padding-bottom: 20px; border-radius: 28px; }
   .form-card__top { padding-block: 10px; gap: 10px; }
@@ -794,7 +808,7 @@ html:not(.js) .voice__cover, html:not(.js) .voice__play, html:not(.js) .voice__t
   .form-card__submit { width: auto; padding-inline: 40px; font-size: 20px; }
 }
 @media (min-width: 960px) {
-  .contact__grid { grid-template-columns: 5fr 7fr; grid-template-areas: "head form" "foot foot"; column-gap: 64px; }
+  .contact__grid { grid-template-columns: 5fr 7fr; grid-template-areas: "head form" ". open" "foot foot"; column-gap: 64px; }
   .form-card { margin-top: 0; align-self: start; }
 }
 
@@ -808,7 +822,6 @@ html:not(.js) .voice__cover, html:not(.js) .voice__play, html:not(.js) .voice__t
 
   .mirror__sub, .voices__intro { margin-top: 14px; }
   .contact__text { display: none; }
-  .contact__open { margin-top: 18px; }
   .together__line { margin-top: 28px; }
 
   .thread, .chores, .steps, .faq__list { margin-top: 28px; }
@@ -877,8 +890,11 @@ html:not(.js) .voice__cover, html:not(.js) .voice__play, html:not(.js) .voice__t
 .hero__title .ch__b { position: absolute; left: 0; top: 0; clip-path: inset(calc(50% - 1px) -30% -60% -30%); }
 .motion .hero.is-ready .hero__title-soft .ch { animation: ch-rise .6s var(--ease-out) both; animation-delay: calc(var(--i) * 40ms); }
 .motion .hero.is-ready .hero__title-big .ch { animation: ch-pack 1s var(--ease-out) .3s both; }
-.motion .hero.is-ready .ch__a { animation: ch-top .75s var(--ease-out) both; animation-delay: calc(.3s + var(--i) * 55ms); }
-.motion .hero.is-ready .ch__b { animation: ch-bottom .75s var(--ease-out) both; animation-delay: calc(.3s + var(--i) * 55ms); }
+/* once the halves meet, the top one becomes the whole letter, so no seam stays in the middle */
+.motion .hero.is-ready .ch__a { animation: ch-top .75s var(--ease-out) both, ch-whole .01s linear forwards; animation-delay: calc(.3s + var(--i) * 55ms), calc(1.05s + var(--i) * 55ms); }
+.motion .hero.is-ready .ch__b { animation: ch-bottom .75s var(--ease-out) both, ch-gone .01s linear forwards; animation-delay: calc(.3s + var(--i) * 55ms), calc(1.05s + var(--i) * 55ms); }
+@keyframes ch-whole { to { clip-path: none; } }
+@keyframes ch-gone { to { visibility: hidden; } }
 @keyframes ch-rise { from { opacity: 0; translate: 0 .55em; filter: blur(6px); } to { opacity: 1; translate: none; filter: blur(0); } }
 @keyframes ch-pack { from { translate: calc((var(--i) - var(--c)) * .14em) 0; } to { translate: none; } }
 @keyframes ch-top { from { opacity: 0; translate: -.5em -.55em; rotate: -14deg; } 40% { opacity: 1; } to { opacity: 1; translate: none; rotate: none; } }
