@@ -1,20 +1,13 @@
 /* DINNA landing page. Brand rules: brand/dinna-brand/DINNA_BRAND.md + .claude/skills/dinna-brand */
 
 /* ---------- Fonts ---------- */
-/* Extenda is a trial: its digits are placeholders, so 0-9 are excluded and fall back to Anton. */
-/* preview: Anton stands in for Extenda (trial licence), at Extenda's width */
-@font-face { font-family: "Extenda"; src: url("../fonts/anton-400-latin-ext.woff2") format("woff2"); size-adjust: 60%;
-  font-display: swap; unicode-range: U+0100-024F, U+1E00-1E9F; }
-@font-face { font-family: "Extenda"; src: url("../fonts/anton-400-latin.woff2") format("woff2"); size-adjust: 60%;
-  font-display: swap; unicode-range: U+0020-002F, U+003A-00FF, U+0131, U+0152-0153, U+2000-206F; }
-/* Bauhaus: repaired copy; its š ž č ć đ are empty glyphs, so they are excluded. */
-@font-face { font-family: "Bauhaus"; src: url("../fonts/BauhausBold.ttf?v=2") format("truetype"); font-weight: 700;
-  font-display: swap; unicode-range: U+0020-007E, U+00A0-00FF, U+2000-206F; }
-@font-face { font-family: "Comfortaa"; font-weight: 300 700; font-display: swap;
-  src: url("../fonts/comfortaa-latin-ext.woff2") format("woff2");
+/* Three fonts, one job each (owner's call, 25 Dec 2026): Anton for headings, Righteous for short lines, Nunito for longer text.
+   All three are free (SIL Open Font License). Righteous has one weight; the 300-700 range stops browsers from faking a bold. */
+@font-face { font-family: "Righteous"; font-weight: 300 700; font-display: swap;
+  src: url("../fonts/righteous-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: "Comfortaa"; font-weight: 300 700; font-display: swap;
-  src: url("../fonts/comfortaa-latin.woff2") format("woff2");
+@font-face { font-family: "Righteous"; font-weight: 300 700; font-display: swap;
+  src: url("../fonts/righteous-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Nunito"; font-weight: 300 900; font-display: swap;
   src: url("../fonts/nunito-latin-ext.woff2") format("woff2");
@@ -41,9 +34,8 @@
   --dinna-line: #cfcfcf;
   --dinna-purple-light: #b287e8;
 
-  --font-display: "Extenda", "Anton", Impact, sans-serif;
-  --font-accent: "Bauhaus", "Comfortaa", sans-serif;
-  --font-pill: "Comfortaa", sans-serif;
+  --font-display: "Anton", Impact, sans-serif;
+  --font-soft: "Righteous", "Nunito", sans-serif;
   --font-body: "Nunito", system-ui, sans-serif;
 
   --shadow-purple: 0 12px 28px rgba(70, 30, 120, .18);
@@ -78,7 +70,7 @@ a { color: inherit; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .5em;
   min-height: 56px; padding: 16px 32px; border-radius: 999px; border: 0;
-  font: 700 18px/1.2 var(--font-pill); text-align: center; text-decoration: none; cursor: pointer;
+  font: 700 18px/1.2 var(--font-soft); text-align: center; text-decoration: none; cursor: pointer;
   transition: transform .2s ease, box-shadow .2s ease;
 }
 .btn--primary { background: var(--dinna-lime); color: var(--dinna-dark); box-shadow: var(--shadow-lime); }
@@ -91,7 +83,7 @@ a { color: inherit; }
 .pill {
   display: inline-flex; align-items: center; gap: 12px; max-width: 100%;
   padding: 12px 24px; border-radius: 999px;
-  font: 700 19px/1.25 var(--font-pill); white-space: nowrap;
+  font: 700 19px/1.25 var(--font-soft); white-space: nowrap;
   transform: rotate(var(--tilt, -3deg)); box-shadow: var(--shadow-purple);
   transition: transform .2s ease;
 }
@@ -112,7 +104,7 @@ a { color: inherit; }
 /* The community emblem: the DINNA mark (logo/dinna-znak) in purple on a lime circle. Marks every mention of the community. */
 .knot { flex: none; display: inline-block; width: 1.3em; height: 1.3em; vertical-align: -.3em; }
 .seal { display: block; height: auto; overflow: visible; filter: drop-shadow(0 10px 18px rgba(90, 100, 40, .28)); }
-.seal__text { font: 700 13px var(--font-pill); letter-spacing: .02em; fill: var(--dinna-purple); transform-box: view-box; transform-origin: 50% 50%; }
+.seal__text { font: 700 13px var(--font-soft); letter-spacing: .02em; fill: var(--dinna-purple); transform-box: view-box; transform-origin: 50% 50%; }
 .seal.is-spinning .seal__text { animation: seal-spin 40s linear infinite; }
 @keyframes seal-spin { to { transform: rotate(360deg); } }
 
@@ -136,7 +128,7 @@ a { color: inherit; }
   .site-nav { display: flex; align-items: center; gap: 2px; }
   .site-nav a {
     display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 14px; border-radius: 999px;
-    font: 700 16px/1 var(--font-pill); color: var(--dinna-dark); text-decoration: none; transition: background-color .2s ease;
+    font: 700 16px/1 var(--font-soft); color: var(--dinna-dark); text-decoration: none; transition: background-color .2s ease;
   }
   .site-nav a:hover { background: var(--dinna-bg); }
   .site-nav .knot { width: 26px; height: 26px; margin-left: -6px; }
@@ -163,10 +155,10 @@ a { color: inherit; }
   grid-template-areas: "title" "video" "sub" "slogan" "actions";
 }
 
-.hero__title { grid-area: title; position: relative; z-index: 2; width: fit-content; --t: clamp(88px, 30vw, 124px); }
-.hero__title-soft { display: block; white-space: nowrap; font: 400 calc(var(--t) * .514)/1 var(--font-pill); letter-spacing: -.02em; }
-.hero__title-big { display: block; margin-top: calc(var(--t) * -.04); font: 400 var(--t)/.88 var(--font-display); letter-spacing: .01em; color: var(--dinna-purple); }
-@media (max-width: 559px) { .hero__title-big { margin-top: calc(var(--t) * -.1); } }
+.hero__title { grid-area: title; position: relative; z-index: 2; width: fit-content; --t: clamp(58px, 18.4vw, 82px); }
+/* one font and one size for the whole headline; only the colour changes */
+.hero__title-soft, .hero__title-big { display: block; white-space: nowrap; font: 400 var(--t)/1.1 var(--font-display); letter-spacing: .01em; }
+.hero__title-big { color: var(--dinna-purple); }
 
 /* The welcome-video slot: styled like the brand's dark Instagram slides */
 .hero__video { grid-area: video; position: relative; margin: 40px 0 0; z-index: 1; }
@@ -197,13 +189,13 @@ a { color: inherit; }
 .video-play svg { width: 24px; height: 24px; margin-left: 3px; }
 .video-play:hover { transform: scale(1.06); background: var(--dinna-purple-light); }
 .video-frame__caption { position: absolute; left: 18px; right: 18px; bottom: 30px; }
-.video-frame__caption strong { display: block; font: 400 22px/1 var(--font-display); letter-spacing: .01em; }
+.video-frame__caption strong { display: block; font: 400 17px/1.2 var(--font-display); letter-spacing: .01em; }
 .video-frame__caption span { display: block; margin-top: 4px; font: 600 13px/1.4 var(--font-body); color: var(--dinna-line); }
 .video-frame__note {
   position: absolute; left: 18px; bottom: 30px;
   width: max-content; max-width: calc(100% - 40px);
   padding: 8px 16px; border-radius: 999px; background: var(--dinna-light); color: var(--dinna-dark);
-  font: 700 15px/1.3 var(--font-pill); text-align: center;
+  font: 700 15px/1.3 var(--font-soft); text-align: center;
   opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s linear .2s;
 }
 .video-frame.is-pending .video-frame__note { opacity: 1; visibility: visible; transition: opacity .2s ease; }
@@ -217,7 +209,7 @@ a { color: inherit; }
 
 .hero__sub {
   grid-area: sub; margin-top: 52px; max-width: 34ch;
-  font: 600 18px/1.5 var(--font-pill); text-wrap: pretty;
+  font: 600 18px/1.5 var(--font-soft); text-wrap: pretty;
 }
 .hero__actions { grid-area: actions; margin-top: 24px; display: grid; gap: 16px; justify-items: start; }
 .hero__actions .btn--primary { width: 100%; padding-inline: 18px; font-size: 17px; text-wrap: balance; }
@@ -226,7 +218,7 @@ a { color: inherit; }
   text-decoration-thickness: 1.5px; text-underline-offset: 5px; border-radius: 4px; padding: 4px 0;
 }
 .link-wa:hover { text-decoration-thickness: 2.5px; }
-.hero__slogan { grid-area: slogan; margin-top: 22px; font: 700 22px/1.3 var(--font-accent); }
+.hero__slogan { grid-area: slogan; margin-top: 22px; font: 700 22px/1.3 var(--font-soft); }
 /* Phone: everything from the headline to the WhatsApp link fits the first screen she sees from the ad. */
 @media (max-width: 559px) {
   .hero { padding-top: 4px; }
@@ -238,7 +230,7 @@ a { color: inherit; }
 }
 /* short screens (in-app browsers of Instagram and Facebook): a slightly smaller headline and tighter gaps */
 @media (max-width: 559px) and (max-height: 740px) {
-  .hero__title { --t: clamp(84px, 27vw, 110px); }
+  .hero__title { --t: clamp(54px, 16.6vw, 72px); }
   .hero__slogan { margin-top: 14px; }
   .hero__video { margin-top: 22px; }
   .hero__sub { margin-top: 30px; }
@@ -250,10 +242,10 @@ a { color: inherit; }
   .hero__actions .btn--primary { width: auto; padding-inline: 32px; font-size: 18px; }
   .video-play { width: 76px; height: 76px; inset: 0; }
   .video-frame__caption { bottom: 22px; }
-  .video-frame__caption strong { font-size: 34px; }
+  .video-frame__caption strong { font-size: 24px; }
   .hero__video::before { inset: -16px; border-width: 5px; border-radius: 44px; }
   .video-frame__note { bottom: 24px; }
-  .hero__title { --t: clamp(124px, 20vw, 156px); }
+  .hero__title { --t: clamp(82px, 13vw, 104px); }
 }
 
 /* Desktop: Tara's message takes the middle. A one-line headline as wide as the frame,
@@ -264,9 +256,7 @@ a { color: inherit; }
     grid-template-columns: minmax(0, 1fr) minmax(0, var(--hw)) minmax(0, 1fr);
     grid-template-areas: ". title ." ". sub ." ". video ." ". actions .";
   }
-  .hero__title { --t: calc(var(--hw) * .17); justify-self: center; display: flex; align-items: baseline; gap: calc(var(--t) * .16); }
-  .hero__title-soft { font-size: calc(var(--t) * .6); }
-  .hero__title-big { margin-top: 0; }
+  .hero__title { --t: calc(var(--hw) * .125); justify-self: center; display: flex; align-items: baseline; gap: calc(var(--t) * .24); }
   .hero__video { margin-top: 40px; }
   .hero__video::before { inset: -20px; border-width: 5px; border-radius: 58px; }
   .video-frame { border-radius: 40px; }
@@ -274,7 +264,7 @@ a { color: inherit; }
   .video-play { width: 96px; height: 96px; }
   .video-play svg { width: 32px; height: 32px; }
   .video-frame__caption { left: 34px; bottom: 30px; }
-  .video-frame__caption strong { font-size: 42px; }
+  .video-frame__caption strong { font-size: 28px; }
   .video-frame__caption span { font-size: 15px; }
   .video-frame__note { left: 32px; bottom: 30px; font-size: 16px; }
   .hero__seal { width: calc(var(--hw) * .17); top: -62px; right: -66px; }
@@ -294,29 +284,30 @@ a { color: inherit; }
   color: var(--dinna-light);
 }
 .on-purple { background: var(--dinna-purple); color: var(--dinna-white); }
-.h2__lead { display: block; font: 400 clamp(28px, 8.4vw, 33px)/1.15 var(--font-pill); letter-spacing: -.01em; }
-.h2__big { /* on phones about twice the soft line above it, the same pairing as the hero title */
+.h2__lead { display: block; font: 400 clamp(29px, 9vw, 38px)/1.2 var(--font-display); letter-spacing: .01em; }
+.h2__big { /* same font as the line above it, about twice the size on phones */
   display: block; margin-top: 2px; color: var(--dinna-purple);
-  font: 400 clamp(56px, 17.4vw, 70px)/.9 var(--font-display); letter-spacing: .01em;
+  font: 400 clamp(36px, 11vw, 46px)/1.14 var(--font-display); letter-spacing: .01em;
 }
 .on-dark .h2__big, .on-purple .h2__big { color: var(--dinna-white); }
 /* Big words: one word per line, and main.js sizes each line to fill the column
    (never smaller than the CSS size, never above --poster-max). Straight, no shadow (owner's call). */
-.h2__big { --poster-max: 132px; --poster-room: .94; font-kerning: none; }
+.h2__big { --poster-max: 80px; --poster-room: .94; font-kerning: none; }
 .h2__line { position: relative; display: block; width: max-content; white-space: nowrap; }
-.h2__line + .h2__line { margin-top: -.13em; } /* two-word headings sit tight: baselines about .77em apart */
 .h2__ch { display: inline-block; }
 .together .h2__big { --poster-room: .72; } /* leaves room for the seal beside it */
 @media (min-width: 768px) {
-  .h2__lead { font-size: clamp(40px, 4.4vw, 60px); }
-  .h2__big { --poster-max: 210px; font-size: clamp(96px, 9.5vw, 136px); }
+  .h2__lead { font-size: clamp(38px, 3.9vw, 54px); }
+  .h2__big { --poster-max: 126px; font-size: clamp(60px, 6vw, 84px); }
   .together .h2__big { --poster-room: .64; }
 }
 .mark--lime { --mark-color: var(--dinna-lime); }
+/* The short text under a heading or a step speaks in the slogan's font; answers, messages, cards and the form stay in Nunito. */
+.together__text, .voices__intro, .road__step p, .step__text, .contact__text { font-family: var(--font-soft); }
 
 /* ---------- 2. Her midnight messages ---------- */
 /* purple, so it never merges with the dark community section below; Tara answers in dark, which leads into it */
-.mirror__sub { margin-top: 16px; max-width: 26ch; font: 700 19px/1.45 var(--font-pill); color: var(--dinna-white); }
+.mirror__sub { margin-top: 16px; max-width: 26ch; font: 700 19px/1.45 var(--font-soft); color: var(--dinna-white); }
 .thread { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 10px; }
 .msg {
   justify-self: end; max-width: 88%; padding: 12px 16px 8px;
@@ -352,11 +343,11 @@ a { color: inherit; }
 .js .thread.is-armed .msg:not(.msg--tara).is-in {
   transition: opacity .28s cubic-bezier(.16, 1, .3, 1), transform .36s cubic-bezier(.16, 1, .3, 1), filter .28s cubic-bezier(.16, 1, .3, 1);
 }
-.msg__who { display: flex; align-items: center; gap: 10px; font: 700 19px/1 var(--font-pill); }
+.msg__who { display: flex; align-items: center; gap: 10px; font: 700 19px/1 var(--font-soft); }
 .msg--tara time { color: var(--dinna-line); }
 .msg__avatar {
   display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
-  background: var(--dinna-dark); color: var(--dinna-white); font: 700 20px/1 var(--font-pill);
+  background: var(--dinna-dark); color: var(--dinna-white); font: 700 20px/1 var(--font-soft);
 }
 .msg--tara p {
   margin-top: 10px; padding: 12px 16px; border-radius: 8px 24px 24px 24px;
@@ -395,11 +386,11 @@ a { color: inherit; }
   padding: 14px 0; border-top: 1px solid rgba(252, 252, 252, .3);
 }
 .chore:last-child { border-bottom: 1px solid rgba(252, 252, 252, .3); }
-.chore__name { font: 700 clamp(16px, 4.7vw, 19px)/1.3 var(--font-pill); text-wrap: balance; }
+.chore__name { font: 700 clamp(16px, 4.7vw, 19px)/1.3 var(--font-soft); text-wrap: balance; }
 .chore__who {
   position: relative; flex: none; display: grid; grid-template-columns: 1fr 1fr; align-items: center;
   width: 80px; height: 40px; padding: 0 6px; border-radius: 999px;
-  font: 700 15px/1 var(--font-pill); text-align: center;
+  font: 700 15px/1 var(--font-soft); text-align: center;
   background: var(--dinna-white); color: var(--dinna-purple); box-shadow: var(--shadow-purple);
 }
 .chore__who::before {
@@ -409,7 +400,7 @@ a { color: inherit; }
   translate: 40px 0;
 }
 .chore__who > :last-child { opacity: 0; } /* "ti" sits under the knob */
-.lift__relief { margin-top: 40px; max-width: 24ch; font: 700 24px/1.35 var(--font-pill); }
+.lift__relief { margin-top: 40px; max-width: 24ch; font: 700 24px/1.35 var(--font-soft); }
 .lift__relief strong { display: block; margin-top: 4px; color: var(--dinna-dark); }
 /* the payoff: the chores are ours now, and here she is with them. The sentence sits in the empty
    corner above her laptop, and she stands on the edge of the next section. */
@@ -442,8 +433,8 @@ a { color: inherit; }
 }
 .step + .step::before { top: 38px; }
 .step__head { display: flex; align-items: baseline; gap: 14px; }
-.step__num { font: 300 40px/1 var(--font-pill); color: var(--dinna-purple); font-variant-numeric: tabular-nums; }
-.step__name { font: 600 20px/1.3 var(--font-pill); }
+.step__num { font: 400 32px/1 var(--font-display); color: var(--dinna-purple); font-variant-numeric: tabular-nums; }
+.step__name { font: 400 23px/1.3 var(--font-display); letter-spacing: .01em; }
 .step__text { margin-top: 6px; max-width: 46ch; }
 .step--last { margin-top: 8px; padding: 22px 20px 22px 44px; border-radius: 28px; background: var(--dinna-lime); box-shadow: var(--shadow-lime); }
 .step.step--last { border-top: 0; }
@@ -453,14 +444,14 @@ a { color: inherit; }
   .month__grid { display: grid; grid-template-columns: 5fr 7fr; column-gap: 64px; align-items: start; }
   .month__grid .h2 { position: sticky; top: calc(var(--header-h) + 40px); }
   .steps { margin-top: 0; }
-  .step__num { font-size: 48px; }
-  .step__name { font-size: 24px; }
+  .step__num { font-size: 40px; }
+  .step__name { font-size: 28px; }
 }
 
 /* ---------- 4. Community (the reason DINNA exists) ---------- */
 .together__head { position: relative; }
 .together__seal { position: absolute; width: clamp(72px, 22vw, 88px); top: 22px; right: -4px; rotate: 10deg; } /* beside "zajednica.", clear of the line above */
-.together__line { margin-top: 32px; font: 700 clamp(20px, 6.2vw, 26px)/1.35 var(--font-pill); color: var(--dinna-light); } /* a pause between the pills and the road */
+.together__line { margin-top: 32px; font: 700 clamp(20px, 6.2vw, 26px)/1.35 var(--font-soft); color: var(--dinna-light); } /* a pause between the pills and the road */
 .together__text { margin-top: 28px; display: grid; gap: 22px; max-width: 36rem; }
 .together__text > p { color: var(--dinna-line); }
 .together__text strong { color: var(--dinna-light); }
@@ -490,7 +481,7 @@ a { color: inherit; }
 .road__dot .knot { position: absolute; left: -8px; top: -8px; width: 31px; max-width: none; height: 31px; filter: drop-shadow(0 0 12px rgba(207, 255, 4, .75)); }
 .road__when {
   display: inline-block; padding: 6px 16px; border-radius: 999px; border: 2px solid rgba(252, 252, 252, .2);
-  font: 700 19px/1.2 var(--font-pill); color: var(--dinna-light);
+  font: 700 19px/1.2 var(--font-soft); color: var(--dinna-light);
 }
 .road__step--now .road__when { border-color: var(--dinna-purple); background: var(--dinna-purple); color: var(--dinna-white); }
 .road__step--club .road__when { border-color: var(--dinna-light); background: var(--dinna-light); color: var(--dinna-dark); }
@@ -502,7 +493,7 @@ a { color: inherit; }
   margin-top: 56px; padding: 26px 22px 24px; border-radius: 32px; display: grid; gap: 12px; justify-items: start;
   background: var(--dinna-light); color: var(--dinna-dark);
 }
-.invite__title { display: flex; gap: 12px; align-items: center; font: 700 22px/1.3 var(--font-pill); }
+.invite__title { display: flex; gap: 12px; align-items: center; font: 700 22px/1.3 var(--font-soft); }
 .invite__title .knot { width: 40px; height: 40px; }
 .invite .btn { width: 100%; margin-top: 8px; }
 @media (min-width: 960px) {
@@ -584,7 +575,7 @@ html:not(.js) .voice__cover, html:not(.js) .voice__play, html:not(.js) .voice__t
 .voice__note:empty { display: none; }
 .voice__who { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-size: 16px; line-height: 1.35; }
 .voice__who img { flex: none; width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--dinna-light); box-shadow: 0 0 0 2px var(--dinna-purple); }
-.voice__who strong { display: block; font: 700 20px/1.25 var(--font-pill); }
+.voice__who strong { display: block; font: 700 20px/1.25 var(--font-soft); }
 @media (max-width: 767px) { .voice { max-width: 480px; } }
 @media (min-width: 768px) {
   /* computer: Iva takes the whole left side, the heading and the second message stand beside her */
@@ -609,7 +600,7 @@ html:not(.js) .voice__cover, html:not(.js) .voice__play, html:not(.js) .voice__t
 }
 .offer-card__label {
   position: absolute; left: 22px; top: 0; transform: translateY(-55%);
-  font: 400 64px/.9 var(--font-display); letter-spacing: .01em; color: var(--dinna-white);
+  font: 400 40px/1 var(--font-display); letter-spacing: .01em; color: var(--dinna-white);
 }
 .offer-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .offer-list li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; font: 600 17px/1.45 var(--font-body); }
@@ -617,15 +608,15 @@ html:not(.js) .voice__cover, html:not(.js) .voice__play, html:not(.js) .voice__t
 .offer-list__lead { color: var(--dinna-white); font-weight: 800; }
 .offer-list__soft { display: block; font-weight: 400; color: var(--dinna-line); }
 .offer-card__foot { margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(252, 252, 252, .14); display: grid; gap: 22px; }
-.price__num { font: 400 72px/1 "Anton", sans-serif; color: var(--dinna-white); letter-spacing: .01em; }
-.price__per { margin-top: 6px; font: 700 18px/1.3 var(--font-pill); }
+.price__num { font: 400 72px/1 var(--font-display); color: var(--dinna-white); letter-spacing: .01em; }
+.price__per { margin-top: 6px; font: 700 18px/1.3 var(--font-soft); }
 .price__note { margin-top: 4px; font-size: 15px; color: var(--dinna-line); }
-.price--off p { font: 700 20px/1.4 var(--font-pill); }
+.price--off p { font: 700 20px/1.4 var(--font-soft); }
 /* the open door under the offer: a quiet outlined card, the question bold and the answer as the link */
 .offer__budget {
   display: flex; align-items: center; gap: 14px; margin-top: 24px; padding: 14px 18px 14px 14px;
   border: 2px solid rgba(252, 252, 252, .45); border-radius: 24px;
-  font: 700 17px/1.3 var(--font-pill); color: var(--dinna-white); text-decoration: none;
+  font: 700 17px/1.3 var(--font-soft); color: var(--dinna-white); text-decoration: none;
   transition: background-color .2s ease, border-color .2s ease;
 }
 .offer__budget strong { display: block; font-weight: 700; }
@@ -636,7 +627,7 @@ html:not(.js) .voice__cover, html:not(.js) .voice__play, html:not(.js) .voice__t
 .offer-card .btn--primary, .offer-card .btn--primary:hover { box-shadow: none; } /* no colored shadow on dark */
 @media (min-width: 768px) {
   .offer-card { margin-top: 52px; padding: 72px 48px 40px; }
-  .offer-card__label { left: 48px; font-size: 104px; }
+  .offer-card__label { left: 48px; font-size: 64px; }
   .offer-card__btn { width: auto; padding-inline: 40px; font-size: 20px; }
 }
 @media (min-width: 960px) {
@@ -661,7 +652,7 @@ html:not(.js) .voice__cover, html:not(.js) .voice__play, html:not(.js) .voice__t
 .faq summary {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   min-height: 64px; padding: 16px 18px 16px 22px; border-radius: 28px; cursor: pointer; list-style: none;
-  font: 700 18px/1.35 var(--font-pill);
+  font: 700 18px/1.35 var(--font-soft);
 }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary > span { flex: 1; }
@@ -695,14 +686,14 @@ html:not(.js) .voice__cover, html:not(.js) .voice__play, html:not(.js) .voice__t
 .form-card__top { display: flex; align-items: center; gap: 12px; margin: 0 -18px; padding: 14px 18px; background: var(--dinna-bg); }
 .form-card__avatar {
   flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
-  background: var(--dinna-purple); color: var(--dinna-white); font: 700 21px/1 var(--font-pill);
+  background: var(--dinna-purple); color: var(--dinna-white); font: 700 21px/1 var(--font-soft);
 }
-.form-card__who strong { display: block; font: 700 18px/1.2 var(--font-pill); }
+.form-card__who strong { display: block; font: 700 18px/1.2 var(--font-soft); }
 .form-card__who span { display: block; margin-top: 3px; font-size: 14px; line-height: 1.3; color: var(--dinna-gray-text); }
 .form-card__bubble {
   width: fit-content; max-width: 92%; margin: 20px 0 26px; padding: 14px 18px;
   border-radius: 8px 26px 26px 26px; background: var(--dinna-purple); color: var(--dinna-white);
-  font: 700 19px/1.4 var(--font-pill);
+  font: 700 19px/1.4 var(--font-soft);
 }
 .form-card__bubble .typing { display: none; }
 .form-card__bubble.is-typing .typing { display: inline-flex; gap: 6px; padding: 7px 2px; }
@@ -711,7 +702,7 @@ html:not(.js) .voice__cover, html:not(.js) .voice__play, html:not(.js) .voice__t
 .motion .form-card__said { animation: said-in .4s var(--ease-out); }
 
 .field { display: grid; gap: 6px; margin-bottom: 20px; }
-.field label { font: 700 17px/1.3 var(--font-pill); }
+.field label { font: 700 17px/1.3 var(--font-soft); }
 .field__hint { font-size: 14px; line-height: 1.4; color: var(--dinna-gray-text); }
 .field input, .field textarea {
   width: 100%; min-height: 56px; padding: 14px 16px; border: 2px solid var(--dinna-line); border-radius: 18px;
@@ -725,14 +716,14 @@ html:not(.js) .voice__cover, html:not(.js) .voice__play, html:not(.js) .voice__t
 .field__error { display: flex; gap: 8px; align-items: start; font: 700 15px/1.4 var(--font-body); color: var(--dinna-dark); }
 .field__error::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: 6px; border-radius: 50%; background: var(--dinna-purple); }
 .choices { min-width: 0; margin: 4px 0 24px; padding: 0; border: 0; }
-.choices legend { padding: 0; margin-bottom: 10px; font: 700 17px/1.3 var(--font-pill); }
+.choices legend { padding: 0; margin-bottom: 10px; font: 700 17px/1.3 var(--font-soft); }
 .choices__row { display: flex; flex-wrap: wrap; gap: 10px; }
 .choice { position: relative; display: inline-flex; }
 .choice input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
 .choice span {
   display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 10px 16px; border-radius: 999px;
   border: 2px solid var(--dinna-line); background: var(--dinna-white); color: var(--dinna-dark);
-  font: 700 16px/1.2 var(--font-pill); transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+  font: 700 16px/1.2 var(--font-soft); transition: background-color .2s ease, border-color .2s ease, color .2s ease;
 }
 .choice .knot { width: 24px; height: 24px; margin-left: -6px; }
 .choice input:hover + span { border-color: var(--dinna-purple-light); }
@@ -742,7 +733,7 @@ html:not(.js) .voice__cover, html:not(.js) .voice__play, html:not(.js) .voice__t
 .form-card__more summary {
   display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 10px 12px 10px 16px;
   border: 2px dashed var(--dinna-line); border-radius: 18px; cursor: pointer; list-style: none;
-  font: 700 16px/1.3 var(--font-pill); transition: border-color .2s ease;
+  font: 700 16px/1.3 var(--font-soft); transition: border-color .2s ease;
 }
 .form-card__more summary::-webkit-details-marker { display: none; }
 .form-card__more summary:hover { border-color: var(--dinna-purple-light); }
@@ -758,14 +749,14 @@ html:not(.js) .voice__cover, html:not(.js) .voice__play, html:not(.js) .voice__t
 .form-card__submit { width: 100%; padding-inline: 18px; font-size: 17px; }
 .form-card__note { margin-top: 16px; font-size: 14px; line-height: 1.45; color: var(--dinna-gray-text); }
 .form-card__status:empty { display: none; }
-.form-card__status { margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: var(--dinna-bg); font: 700 16px/1.4 var(--font-pill); }
+.form-card__status { margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: var(--dinna-bg); font: 700 16px/1.4 var(--font-soft); }
 
 .site-footer { grid-area: foot; margin-top: 72px; padding-top: 24px; border-top: 1px solid rgba(252, 252, 252, .14);
   display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap;
   font-size: 13px; font-weight: 600; color: var(--dinna-line); }
 .site-footer img { width: 112px; height: auto; }
-.site-footer__slogan { font: 700 18px/1.3 var(--font-accent); color: var(--dinna-light); }
-.site-footer__club { display: inline-flex; align-items: center; gap: 10px; font: 700 15px/1.3 var(--font-pill); color: var(--dinna-light); }
+.site-footer__slogan { font: 700 18px/1.3 var(--font-soft); color: var(--dinna-light); }
+.site-footer__club { display: inline-flex; align-items: center; gap: 10px; font: 700 15px/1.3 var(--font-soft); color: var(--dinna-light); }
 .site-footer__club .knot { flex: none; width: 30px; height: 30px; }
 /* phone: the form's three choices sit in two rows */
 @media (max-width: 559px) {
