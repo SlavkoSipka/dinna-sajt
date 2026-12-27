@@ -86,8 +86,32 @@
     el, video: el.querySelector('video'), play: el.querySelector('[data-voice-play]'), note: el.querySelector('[data-voice-note]'),
   }));
   voices.forEach(({ el, video, play, note }) => {
+    // A phone keeps its player controls lit until she taps somewhere else. So after a touch they step
+    // aside by themselves, and a tap on the video brings them back. While it is paused or in full screen,
+    // and with a mouse or a keyboard, they are left to the browser.
+    let touch = false;
+    let timer = 0;
+    const keyed = (node) => { try { return node.matches(':focus-visible'); } catch (err) { return false; } };
+    const hideSoon = (ms = 2500) => {
+      clearTimeout(timer);
+      if (!touch) return;
+      timer = setTimeout(() => {
+        const full = document.fullscreenElement === video || video.webkitDisplayingFullscreen;
+        if (!video.paused && !full && !keyed(video)) video.controls = false;
+      }, ms);
+    };
+    const showControls = () => { video.controls = true; hideSoon(); };
+    el.addEventListener('pointerdown', (e) => {
+      touch = e.pointerType !== 'mouse';
+      if (video.controls) hideSoon(8000); // her finger is on the controls, maybe on the timeline
+    }, true);
+    ['pointerup', 'pointercancel'].forEach((type) => el.addEventListener(type, () => { if (video.controls) hideSoon(); }, true));
+    ['play', 'seeked', 'fullscreenchange', 'webkitendfullscreen'].forEach((type) => video.addEventListener(type, () => { if (video.controls) hideSoon(); }));
+    video.addEventListener('click', () => { if (!video.controls && el.classList.contains('is-playing')) showControls(); });
+
     const rest = () => {
       const hadFocus = document.activeElement === video;
+      clearTimeout(timer);
       el.classList.remove('is-loading', 'is-playing', 'is-speaking');
       video.controls = false;
       if (hadFocus) play.focus({ preventScroll: true });
@@ -108,10 +132,14 @@
       const first = !el.classList.contains('is-playing');
       el.classList.remove('is-loading');
       el.classList.add('is-playing', 'is-speaking');
-      video.controls = true;
-      if (first && document.activeElement === play) video.focus({ preventScroll: true });
+      if (!first) return; // it also fires after a jump or a slow connection: nothing new to show then
+      showControls();
+      if (document.activeElement === play && (!touch || keyed(play))) video.focus({ preventScroll: true });
     });
-    video.addEventListener('pause', () => el.classList.remove('is-speaking'));
+    video.addEventListener('pause', () => {
+      el.classList.remove('is-speaking');
+      if (el.classList.contains('is-playing')) video.controls = true; // so she can go on
+    });
     video.addEventListener('ended', () => {
       if (document.fullscreenElement === video) document.exitFullscreen();
       if (video.webkitDisplayingFullscreen) video.webkitExitFullscreen();

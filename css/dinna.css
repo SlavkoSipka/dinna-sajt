@@ -298,6 +298,8 @@ a { color: inherit; }
 }
 .on-purple { background: var(--dinna-purple); color: var(--dinna-white); }
 .h2__lead { display: block; font: 500 clamp(29px, 9vw, 38px)/1.2 var(--font-lead); letter-spacing: .01em; }
+/* on white, the thin line looked small and weak (owner): there it is as bold as the word below it */
+.section:not(.on-dark, .on-purple) .h2__lead { font: 400 clamp(46px, 16vw, 66px)/1.14 var(--font-display); }
 .h2__big { /* about twice the size of the lighter line above it on phones */
   display: block; margin-top: 2px; color: var(--dinna-purple);
   font: 400 clamp(36px, 11vw, 46px)/1.14 var(--font-display); letter-spacing: .01em;
@@ -311,6 +313,7 @@ a { color: inherit; }
 .together .h2__big { --poster-room: .72; } /* leaves room for the seal beside it */
 @media (min-width: 768px) {
   .h2__lead { font-size: clamp(38px, 3.9vw, 54px); }
+  .section:not(.on-dark, .on-purple) .h2__lead { font-size: clamp(60px, 6vw, 84px); }
   .h2__big { --poster-max: 126px; font-size: clamp(60px, 6vw, 84px); }
   .together .h2__big { --poster-room: .64; }
 }
@@ -559,6 +562,7 @@ a { color: inherit; }
   border-radius: calc(var(--r) - var(--edge)) calc(var(--r) - var(--edge)) calc(var(--r) - var(--edge)) 5px;
 }
 .voice video, .voice__cover { object-fit: cover; object-position: 50% 0; }
+.voice video { -webkit-tap-highlight-color: transparent; }
 .voice video:fullscreen { border-radius: 0; }
 .voice__cover { transition: opacity .3s ease-out; }
 .voice__play {
