@@ -767,7 +767,7 @@ html:not(.js) .voice__cover, html:not(.js) .voice__play, html:not(.js) .voice__t
 .form-card__submit { width: 100%; padding-inline: 18px; font-size: 17px; }
 .form-card__note { margin-top: 16px; font-size: 14px; line-height: 1.45; color: var(--dinna-gray-text); }
 .form-card__status:empty { display: none; }
-.form-card__status { margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: var(--dinna-bg); font: 600 16px/1.4 var(--font-soft); }
+.form-card__status { scroll-margin-bottom: 24px; margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: var(--dinna-bg); font: 600 16px/1.4 var(--font-soft); }
 
 .site-footer { grid-area: foot; margin-top: 72px; padding-top: 24px; border-top: 1px solid rgba(252, 252, 252, .14);
   display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap;

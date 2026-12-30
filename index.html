@@ -10,9 +10,9 @@
   <link rel="icon" href="img/logo/dinna-znak-ljubicasta.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/museomoderno-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/dinna.css?v=71">
+  <link rel="stylesheet" href="css/dinna.css?v=72">
   <script>document.documentElement.classList.add('js')</script>
-  <script src="js/main.js?v=31" defer></script>
+  <script src="js/main.js?v=33" defer></script>
 </head>
 <body>
   <!-- Shared drawing: the community emblem (the DINNA mark in purple on a lime circle) -->
@@ -299,14 +299,14 @@
       </div>
     </section>
 
-    <!-- 10. Contact: the form goes to Tara on WhatsApp until the email service is connected (data-endpoint) -->
+    <!-- 10. Contact: the form goes straight into the DINNA software (Supabase, public key, insert only). If that fails, she gets her message ready for WhatsApp -->
     <section class="section contact on-dark" id="kontakt" aria-labelledby="contact-title">
       <div class="wrap contact__grid">
         <div class="contact__head">
           <h2 class="h2" data-reveal id="contact-title"><span class="h2__lead">Prvi korak je</span><span class="h2__big">jedna poruka.</span></h2>
           <p class="contact__text">Ostavi ime i broj, a Tara ti se javlja lično. Razgovor je besplatan i ni na šta te ne obavezuje.</p>
         </div>
-        <form class="form-card" data-reveal data-form data-endpoint="" novalidate aria-labelledby="form-title">
+        <form class="form-card" data-reveal data-form data-endpoint="https://pfsetqwwonyxgyrfraqm.supabase.co/rest/v1/rpc/posalji_prijavu" data-key="sb_publishable_lGhUn9GfqLHeI6oiptZErg_4BY6V2nn" novalidate aria-labelledby="form-title">
           <div class="form-card__top">
             <span class="form-card__avatar" aria-hidden="true">T</span>
             <p class="form-card__who"><strong id="form-title">Poruka za Taru</strong><span>Tara Antić · odgovara ti lično</span></p>
@@ -349,11 +349,12 @@
               <textarea id="f-msg" name="poruka" rows="3" aria-describedby="f-msg-hint"></textarea>
             </div>
           </details>
+          <div class="sr-only" aria-hidden="true"><label>Ovo polje ostavi prazno<input name="zamka" type="text" tabindex="-1" autocomplete="off"></label></div>
           <div class="form-card__send">
             <button class="btn btn--primary form-card__submit" type="submit" data-lime>Pošalji poruku Tari &gt;</button>
             <a class="link-wa" href="https://wa.me/381637522789">ili joj piši direktno na WhatsApp &gt;</a>
           </div>
-          <p class="form-card__note">Poruka se otvara u WhatsApp-u, ti je samo pošalješ. Podatke koristimo samo da bismo ti se javili.</p>
+          <p class="form-card__note">Podatke koristimo samo da bismo ti se javili.</p>
           <p class="form-card__status" role="status" aria-live="polite" data-form-status></p>
         </form>
         <p class="contact__open"><svg class="knot" aria-hidden="true" focusable="false"><use href="#dinna-knot"/></svg><span><strong>Nemaš budžet za marketing?</strong> Javi se svejedno. Ako ti se saradnja sada ne isplati, reći ćemo ti iskreno i pozvati te u zajednicu.</span></p>

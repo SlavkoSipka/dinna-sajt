@@ -421,8 +421,8 @@
     });
   });
 
-  // Form: sends to the email service once data-endpoint is set; until then it opens
-  // WhatsApp to Tara with the message already written, and she only presses send.
+  // Form: goes straight into the DINNA software (data-endpoint). If that fails, or the
+  // endpoint is empty, she gets WhatsApp to Tara with the message already written.
   const form = document.querySelector('[data-form]');
   if (form) {
     const status = form.querySelector('[data-form-status]');
@@ -431,7 +431,7 @@
       [form.elements.telefon, document.getElementById('f-phone-err')],
     ];
     const check = (input, err) => {
-      const ok = input.value.trim().length > (input.type === 'tel' ? 5 : 0);
+      const ok = input.value.trim().length > (input.type === 'tel' ? 5 : 1);
       input.setAttribute('aria-invalid', ok ? 'false' : 'true');
       err.hidden = ok;
       return ok;
@@ -444,18 +444,6 @@
       if (bad.length) { bad[0][0].focus(); return; }
 
       const v = (name) => form.elements[name].value.trim();
-      const endpoint = form.dataset.endpoint;
-      if (endpoint) {
-        try {
-          const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-          if (!res.ok) throw new Error(res.status);
-          form.reset();
-          status.textContent = 'Stiglo je. Tara ti se javlja uskoro.';
-        } catch {
-          status.textContent = 'Nešto nije prošlo. Pokušaj ponovo ili piši Tari direktno na WhatsApp: 063 752 2789.';
-        }
-        return;
-      }
       const interest = (form.querySelector('input[name="zanima"]:checked') || {}).value || 'Marketing saradnja';
       const ask = {
         'Marketing saradnja': 'Želim besplatan razgovor o marketingu.',
@@ -465,8 +453,47 @@
       const lines = [`Zdravo Tara, ja sam ${v('ime')}. ${ask}`, `Telefon: ${v('telefon')}`];
       if (v('instagram')) lines.push(`Instagram ili sajt: ${v('instagram')}`);
       if (v('poruka')) lines.push(`Najteže mi je: ${v('poruka')}`);
-      window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
-      status.textContent = 'Otvorio se WhatsApp sa tvojom porukom. Samo pritisni pošalji.';
+      const whatsapp = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`;
+
+      const { endpoint, key } = form.dataset;
+      if (!endpoint) {
+        window.open(whatsapp, '_blank', 'noopener');
+        status.textContent = 'Otvorio se WhatsApp sa tvojom porukom. Samo pritisni pošalji.';
+        return;
+      }
+      if (form.dataset.sending) return; // a second tap while the first is on its way
+      form.dataset.sending = '1';
+      const button = form.querySelector('[type="submit"]');
+      button.setAttribute('aria-disabled', 'true');
+      status.textContent = 'Šaljem…';
+      // Which ad brought her: Meta adds these to the link
+      const tags = {};
+      new URLSearchParams(location.search).forEach((value, name) => {
+        if (/^(utm_(source|medium|campaign|content|term)|fbclid)$/.test(name)) tags[name] = value.slice(0, 250);
+      });
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', apikey: key },
+          signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined,
+          body: JSON.stringify({ p_ime: v('ime'), p_telefon: v('telefon'), p_instagram: v('instagram'), p_zanima: interest, p_poruka: v('poruka'), p_oznake: tags, p_zamka: v('zamka') }),
+        });
+        if (!res.ok) throw new Error(res.status);
+        form.reset();
+        status.textContent = 'Stiglo je. Tara ti se javlja uskoro.';
+      } catch {
+        const link = document.createElement('a');
+        link.href = whatsapp;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.textContent = 'Pošalji je Tari na WhatsApp';
+        status.replaceChildren('Poruka nije prošla, ali je već napisana. ', link, '.');
+      } finally {
+        delete form.dataset.sending;
+        button.removeAttribute('aria-disabled');
+        // On phones the answer would otherwise sit just below the screen
+        status.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
     });
   }
 })();
