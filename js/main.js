@@ -429,9 +429,11 @@
     const required = [
       [form.elements.ime, document.getElementById('f-name-err')],
       [form.elements.telefon, document.getElementById('f-phone-err')],
+      [form.elements.mejl, document.getElementById('f-mail-err')],
     ];
     const check = (input, err) => {
-      const ok = input.value.trim().length > (input.type === 'tel' ? 5 : 1);
+      const value = input.value.trim();
+      const ok = input.type === 'email' ? /^[^@\s<>",;]+@[^@\s<>",;]+\.[^@\s<>",;.]{2,}$/.test(value) : value.length > (input.type === 'tel' ? 5 : 1);
       input.setAttribute('aria-invalid', ok ? 'false' : 'true');
       err.hidden = ok;
       return ok;
@@ -450,7 +452,7 @@
         Zajednica: 'Zanima me DINNA zajednica, javi mi kad krene.',
         'Nisam sigurna': 'Želim besplatan razgovor, još nisam sigurna šta mi treba.',
       }[interest];
-      const lines = [`Zdravo Tara, ja sam ${v('ime')}. ${ask}`, `Telefon: ${v('telefon')}`];
+      const lines = [`Zdravo Tara, ja sam ${v('ime')}. ${ask}`, `Telefon: ${v('telefon')}`, `Mejl: ${v('mejl')}`];
       if (v('instagram')) lines.push(`Instagram ili sajt: ${v('instagram')}`);
       if (v('poruka')) lines.push(`Najteže mi je: ${v('poruka')}`);
       const whatsapp = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`;
@@ -476,7 +478,7 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json', apikey: key },
           signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined,
-          body: JSON.stringify({ p_ime: v('ime'), p_telefon: v('telefon'), p_instagram: v('instagram'), p_zanima: interest, p_poruka: v('poruka'), p_oznake: tags, p_zamka: v('zamka') }),
+          body: JSON.stringify({ p_ime: v('ime'), p_telefon: v('telefon'), p_email: v('mejl'), p_instagram: v('instagram'), p_zanima: interest, p_poruka: v('poruka'), p_oznake: tags, p_zamka: v('zamka') }),
         });
         if (!res.ok) throw new Error(res.status);
         form.reset();

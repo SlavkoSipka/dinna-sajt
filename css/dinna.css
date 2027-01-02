@@ -808,6 +808,7 @@ html:not(.js) .voice__cover, html:not(.js) .voice__play, html:not(.js) .voice__t
   .form-card { padding: 0 32px 32px; }
   .form-card__top { margin: 0 -32px; padding: 18px 32px; }
   .form-card__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .form-card__pair .field--wide { grid-column: 1 / -1; }
   .form-card__send { grid-auto-flow: column; align-items: center; justify-content: start; gap: 28px; }
   .form-card__submit { width: auto; padding-inline: 40px; font-size: 20px; }
 }
